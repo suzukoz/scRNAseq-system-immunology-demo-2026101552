@@ -37,7 +37,7 @@ min.cells = 3
 min.features = 200
 nFeature_RNA > 200
 nFeature_RNA < 6000
-percent.mt < 15
+percent.mt < 10
 ```
 
 ## Dimensional reduction and clustering parameters
@@ -64,3 +64,10 @@ These parameters should be adjusted according to species, tissue source, sequenc
 For human data, mitochondrial genes usually start with MT-.
 
 For mouse data, mitochondrial genes usually start with mt-.
+
+## Revision history
+
+- **Initial workflow:** `percent.mt < 15`.
+- **revision_1:** lowered the mitochondrial filtering threshold to `percent.mt < 10` to apply stricter quality control. The script, these notes and the README were updated in the same revision.
+
+The mitochondrial threshold is a starting value, not a validated biological conclusion. Review it against the tissue type, species, sequencing depth and QC distributions before interpreting results.

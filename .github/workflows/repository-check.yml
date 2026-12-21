@@ -1,0 +1,25 @@
+name: Repository checks
+
+on:
+  push:
+    branches:
+      - main
+      - revision_1
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repository-hygiene:
+    name: Validate repository contents
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Run repository checks
+        run: python3 tools/validate_repository.py
