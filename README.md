@@ -22,6 +22,17 @@ This demo contains two R scripts:
 2. `02_qc_cluster_marker.R`
    Perform quality control, normalization, dimensional reduction, clustering, UMAP visualization, marker gene analysis and immune marker visualization.
 
+## Revision history
+
+The workflow is developed on short-lived branches and reviewed before integration:
+
+| Revision | Change |
+| --- | --- |
+| Initial workflow | Two-script Seurat template with `percent.mt < 15`. |
+| `revision_1` | Lowers the mitochondrial QC threshold to `percent.mt < 10` and updates the analysis notes. |
+
+The reason for the revised threshold is recorded in `docs/analysis_notes.md`. Parameters are starting values and must be checked against the dataset.
+
 ## Directory structure
 
 ```text
