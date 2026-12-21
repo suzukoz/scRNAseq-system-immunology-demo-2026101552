@@ -1,5 +1,7 @@
 # scRNAseq-system-immunology-demo-2026101552
 
+[![Repository checks](https://github.com/suzukoz/scRNAseq-system-immunology-demo-2026101552/actions/workflows/repository-check.yml/badge.svg?branch=main)](https://github.com/suzukoz/scRNAseq-system-immunology-demo-2026101552/actions/workflows/repository-check.yml)
+
 ## Project overview
 
 This repository contains R scripts for a basic scRNA-seq analysis workflow using Seurat.
@@ -30,6 +32,7 @@ The workflow is developed on short-lived branches and reviewed before integratio
 | --- | --- |
 | Initial workflow | Two-script Seurat template with `percent.mt < 15`. |
 | `revision_1` | Lowers the mitochondrial QC threshold to `percent.mt < 10` and updates the analysis notes. |
+| `v1.0.0` | First stable release after the revision is reviewed and merged. |
 
 The reason for the revised threshold is recorded in `docs/analysis_notes.md`. Parameters are starting values and must be checked against the dataset.
 
@@ -37,6 +40,10 @@ The reason for the revised threshold is recorded in `docs/analysis_notes.md`. Pa
 
 ```text
 scRNAseq-system-immunology-demo-2026101552/
+│
+├── .github/
+│   └── workflows/
+│       └── repository-check.yml
 │
 ├── README.md
 ├── .gitignore
@@ -46,18 +53,25 @@ scRNAseq-system-immunology-demo-2026101552/
 │   └── 02_qc_cluster_marker.R
 │
 ├── data/
-│   ├── raw/
+│   ├── raw/                 # local only; ignored by Git
 │   └── metadata/
+│       └── .gitkeep
 │
 ├── results/
-│   ├── objects/
+│   ├── objects/             # local only; ignored by Git
 │   └── tables/
+│       └── .gitkeep
 │
 ├── figures/
 │   └── figure1/
+│       └── .gitkeep
+│
+├── tools/
+│   └── validate_repository.py
 │
 └── docs/
-    └── analysis_notes.md
+    ├── analysis_notes.md
+    └── git_workflow.md
 ```
 
 ## Input data
@@ -88,6 +102,28 @@ Rscript scripts/02_qc_cluster_marker.R
 ```
 
 The main software requirements are R, Seurat, dplyr, ggplot2 and patchwork. The analysis code is provided for reproducibility; this repository does not include experimental data or generated objects.
+
+## Repository checks
+
+The `Repository checks` GitHub Actions workflow runs on pushes and pull requests. It uses only the Python standard library to check the required files, the two R scripts, the documented QC threshold, ignore rules and the tracked-file size policy.
+
+Run the same repository-hygiene check locally from the project root:
+
+```bash
+python3 tools/validate_repository.py
+```
+
+This automated check validates repository structure and policy only. It does not execute R or Seurat, and passing it is not evidence that an analysis has been run or biologically validated.
+
+## Git workflow
+
+- `main` holds stable, reviewed versions.
+- Short-lived topic branches isolate one change at a time. The example in this repository is `revision_1`.
+- Commits explain why a change was made. Pull requests document the diff, validation and merge decision.
+- Stable checkpoints are marked with Git tags and GitHub Releases.
+- Parameters in code and documentation are updated together in the same commit.
+
+See `docs/git_workflow.md` for the commands, commit conventions, review checklist and recovery steps for accidentally staged large files.
 
 ## Output files
 
